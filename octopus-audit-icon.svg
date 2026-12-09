@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <radialGradient id="bg" cx="40%" cy="35%" r="80%">
+      <stop offset="0" stop-color="#145A6E"/>
+      <stop offset="1" stop-color="#0A2B38"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#E8F7FA" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#9FD8E4" stop-opacity="0.10"/>
+    </radialGradient>
+    <clipPath id="lensClip"><circle cx="540" cy="520" r="318"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+
+  <!-- tentacles (behind head) -->
+  <g fill="none" stroke="#FF6B4A" stroke-linecap="round">
+    <path d="M410 600 C300 640 220 740 250 840 C275 920 370 920 365 850" stroke-width="62"/>
+    <path d="M470 640 C430 750 420 870 480 940 C530 995 600 955 565 905" stroke-width="62"/>
+    <path d="M610 640 C650 740 700 820 780 840 C850 858 880 790 830 765" stroke-width="58"/>
+    <path d="M665 610 C745 630 800 610 810 565 C818 525 778 510 762 538" stroke-width="54"/>
+    <path d="M540 655 C545 760 530 860 560 950" stroke-width="60"/>
+  </g>
+  <!-- suckers -->
+  <g fill="#FFD2C2">
+    <circle cx="262" cy="800" r="11"/><circle cx="282" cy="860" r="10"/>
+    <circle cx="436" cy="860" r="11"/><circle cx="470" cy="920" r="10"/>
+    <circle cx="740" cy="828" r="11"/><circle cx="800" cy="842" r="10"/>
+  </g>
+
+  <!-- head -->
+  <path d="M540 250 C680 250 760 360 760 480 C760 590 680 660 540 660 C400 660 320 590 320 480 C320 360 400 250 540 250 Z" fill="#FF6B4A"/>
+  <ellipse cx="470" cy="360" rx="70" ry="42" fill="#FF9476" transform="rotate(-30 470 360)"/>
+  <g fill="#E0553A">
+    <circle cx="640" cy="350" r="18"/><circle cx="680" cy="410" r="12"/><circle cx="420" cy="560" r="14"/>
+  </g>
+  <!-- eyes looking up at the lens -->
+  <g>
+    <ellipse cx="465" cy="500" rx="52" ry="58" fill="#FFFFFF"/>
+    <ellipse cx="620" cy="500" rx="52" ry="58" fill="#FFFFFF"/>
+    <circle cx="480" cy="480" r="27" fill="#14222B"/>
+    <circle cx="635" cy="480" r="27" fill="#14222B"/>
+    <circle cx="490" cy="470" r="9" fill="#FFFFFF"/>
+    <circle cx="645" cy="470" r="9" fill="#FFFFFF"/>
+  </g>
+  <path d="M510 585 Q542 605 575 585" fill="none" stroke="#14222B" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- magnifying glass -->
+  <circle cx="540" cy="520" r="318" fill="url(#glass)"/>
+  <path d="M330 390 A250 250 0 0 1 470 265" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="22" stroke-linecap="round"/>
+  <line x1="775" y1="755" x2="1000" y2="980" stroke="#F4EFE4" stroke-width="96" stroke-linecap="round"/>
+  <line x1="870" y1="850" x2="1000" y2="980" stroke="#C7A97E" stroke-width="112" stroke-linecap="round"/>
+  <circle cx="540" cy="520" r="318" fill="none" stroke="#F4EFE4" stroke-width="54"/>
+
+  <!-- check badge: the audit -->
+  <circle cx="930" cy="300" r="125" fill="#3CCB7F" stroke="#0A2B38" stroke-width="18"/>
+  <path d="M870 302 L915 347 L995 262" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
