@@ -1,0 +1,6 @@
+# your store's settings (Config.example.gs is the shareable template)
+Config.gs
+README.md
+
+# mac clutter
+.DS_Store
