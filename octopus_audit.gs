@@ -14,7 +14,7 @@
  * Reports:
  *   1. Not in menu: in stock + photographed + active, but in none of the menu
  *      collections (a product only in "shop all" counts as missing)
- *   2. Left a collection: products that left a collection since the previous run
+ *   2. Left a collection: products that left a menu collection since the previous run
  *   3. Size order: sizes listed out of order (42 R, 44 R, 40 R)
  *
  * This script only READS from Shopify. It never changes the store.
@@ -335,11 +335,13 @@ function plainSku(sku) {
 function droppedSince(prev, current, products) {
   const byHandle = {};
   products.forEach(p => { byHandle[p.handle] = p; });
+  const menu = new Set(MENU_COLLECTIONS);
   const rows = [];
   Object.keys(prev).forEach(handle => {
     if (!(handle in current)) return;  // deleted or no longer active: not a collection drop
     const now = new Set(current[handle]);
-    prev[handle].filter(c => !now.has(c)).sort().forEach(col => {
+    // Only menu collections: leaving shop all, Khakis, holiday or duplicate collections is not reported.
+    prev[handle].filter(c => menu.has(c) && !now.has(c)).sort().forEach(col => {
       const p = byHandle[handle];
       rows.push({ product: p.title, sku: firstSku(p), left_collection: col, inventory: p.totalInventory,
                   handle, id: p.id.split('/').pop() });
@@ -364,7 +366,7 @@ function summaryText(store, when, products, results, prevName, dropped) {
     `   Only in shop all / other non-menu collections: ${missing.length - noCols}`,
     `   In no collection at all: ${noCols}`,
     '',
-    '2. Left a collection since the last run',
+    '2. Left a menu collection since the last run',
   ];
   if (dropped) {
     const byCol = {};
