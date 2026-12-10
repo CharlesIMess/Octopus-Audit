@@ -69,7 +69,9 @@ function runCheck() {
     throw new Error('Set SHOPIFY_STORE and DRIVE_FOLDER_ID in Script Properties.');
   }
   const token = getToken(store, props);
-  const publicDomain = props.getProperty('SHOPIFY_PUBLIC_DOMAIN') || store;
+  // Accept "khakisofcarmel.com" or a pasted "https://khakisofcarmel.com/": keep only the domain.
+  const publicDomain = (props.getProperty('SHOPIFY_PUBLIC_DOMAIN') || store)
+    .trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
   const email = props.getProperty('REPORT_EMAIL');
 
   const products = fetchProducts(store, token);
@@ -319,6 +321,17 @@ function firstSku(p) {
   return (v && v.sku) || '';
 }
 
+/**
+ * The SKU as shown in the reports, without leading zeros: 00002104920 -> 2104920.
+ * All-digit SKUs become numbers; anything else (letters, dashes) stays as text.
+ * Shopify itself still stores the SKU with its zeros.
+ */
+function plainSku(sku) {
+  const s = String(sku).trim();
+  if (!/^\d+$/.test(s)) return s;
+  return Number(s.replace(/^0+(?=\d)/, ''));
+}
+
 function droppedSince(prev, current, products) {
   const byHandle = {};
   products.forEach(p => { byHandle[p.handle] = p; });
@@ -400,11 +413,11 @@ function writeReportSheet(folder, results, dropped, publicDomain) {
     } else if (!rows.length) {
       sheet.getRange(2, 1).setValue('None.');
     } else {
-      const values = rows.map(r => cols.map(c => (r[c] === null || r[c] === undefined) ? '' : r[c])
+      const values = rows.map(r => cols.map(c => {
+          const v = (r[c] === null || r[c] === undefined) ? '' : r[c];
+          return c === 'sku' ? plainSku(v) : v;
+        })
         .concat([`https://${publicDomain}/products/${r.handle}`]));
-      // SKUs like 00002104920 must stay text, or Sheets drops the leading zeros.
-      const skuCol = cols.indexOf('sku');
-      if (skuCol >= 0) sheet.getRange(2, skuCol + 1, values.length, 1).setNumberFormat('@');
       sheet.getRange(2, 1, values.length, header.length).setValues(values);
       sheet.autoResizeColumns(1, header.length);
     }
