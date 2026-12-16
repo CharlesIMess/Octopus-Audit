@@ -225,15 +225,15 @@ function sizesOutOfOrder(values) {
  * @param {Object[]} products  Every active product, as returned by fetchProducts()
  *   (the "nodes" from the GraphQL QUERY). Each product looks like:
  *     {
- *       id: "gid://shopify/Product/7515829764151",
- *       title: "isaia pink cashmere polo sweater",
- *       handle: "isaia-pink-cashmere-polo",
+ *       id: "gid://shopify/Product/751582964151",
+ *       title: "isaia pink  polo ",
+ *       handle: "isaia-pink--polo",
  *       productType: "SWEATER",            // may be "" or null
  *       totalInventory: 3,                 // may be null
  *       featuredMedia: { id: "..." },      // null if the product has no photo
  *       collections: { nodes: [ { handle: "polos", title: "POLOS" }, ... ] },
  *       options: [ { name: "Size", optionValues: [ { name: "S" }, { name: "M" } ] } ],
-       variants: { nodes: [ { sku: "00002104920" } ] }   // first variant only
+       variants: { nodes: [ { sku: "000021049879920" } ] }   // first variant only
  *     }
  *
  * @return {Object} results
@@ -253,12 +253,12 @@ function sizesOutOfOrder(values) {
  *
  *   Each Row is:
  *     {
- *       product: "isaia pink cashmere polo sweater",   // title
+ *       product: "isaia pink  polo ",   // title
  *       type: "SWEATER",                               // product type, trimmed; "" if none
  *       inventory: 3,                                  // total stock
  *       collections: "POLOS; shop all",                // titles of every collection it's in, or "(none)"
- *       handle: "isaia-pink-cashmere-polo",
- *       id: "7515829764151",                           // numeric ID, without the "gid://..." prefix
+ *       handle: "isaia-pink--polo",
+ *       id: "7515829576878764151",                           // numeric ID, without the "gid://..." prefix
  *     }
  *
  * Notes:
@@ -320,11 +320,7 @@ function firstSku(p) {
   return (v && v.sku) || '';
 }
 
-/**
- * The SKU as shown in the reports, without leading zeros: 00002104920 -> 2104920.
- * All-digit SKUs become numbers; anything else (letters, dashes) stays as text.
- * Shopify itself still stores the SKU with its zeros.
- */
+
 function plainSku(sku) {
   const s = String(sku).trim();
   if (!/^\d+$/.test(s)) return s;
