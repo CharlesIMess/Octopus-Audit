@@ -11,6 +11,10 @@ It never changes anything in the store. Each day it runs on google's servers and
 sends a read only GraphQL query to the shopify API for your store. Then it
 generates 3 google sheets reports and a summary which get saved to a google drive location you choose. 
 
+At its core, Octopus Audit makes sure products are where customers can find them: in the right collections, 
+and with their sizes in order. Checking this by hand across a whole catalog isn't realistic, and the apps that
+do it cost money. This one is free and runs on its own every morning.
+
 # What it checks
 
 Each run reports:
