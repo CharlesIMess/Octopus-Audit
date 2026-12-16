@@ -77,7 +77,11 @@ What info is included for each report:
 
 
 
-1. In the Dev Dashboard, click **Apps** in the left menu, then **Create app** at the top right. Choose **Create app manually** (not the Shopify CLI option, which is for building full apps).
+1. Navigate to the Dev Dashboard in Shopify admin:
+   
+   Settings -> Apps -> Develop Apps -> Open Dev Dashboard
+
+In the Dev Dashboard, click **Apps** in the left menu, then **Create app** at the top right. Choose **Create app manually** (not the Shopify CLI option, which is for building full apps).
 
 
 
@@ -89,7 +93,7 @@ What info is included for each report:
    - Under **API access**, click **Select from list** next to the scopes box, search for `read_products` and select it. Nothing else.
    - Then click create app.
 3. Back on the **Apps** list, click the ... button on your app's row and choose **Install app**. It opens your Shopify admin: pick your store if asked, check that the approval screen only asks to view products, and click **Install**. Shopify then sends you to the App URL (example.com). That's normal: the app has no page of its own. To confirm the install, look for it under **Settings** → **Apps** → **Installed** in your Shopify admin.
-4. Open the app's **Settings** and copy the **Client ID** and **Client secret** for step 4.
+4. Go back to the app list then click on the app to go to app overview. We will need the **Client ID** and **Client secret** for step 4, so leave this page open. 
 
 Dev Dashboard apps don't give you a token to copy. Each run, the script uses the client ID and secret to get a new token, and Shopify keeps that token valid for 24 hours. This only works when the app and the store are in the same Shopify organization. If the run fails with `shop_not_permitted`, that's the reason.
 
@@ -100,14 +104,15 @@ Create a folder in Google Drive (a shared company drive works), for example **Oc
 # 3. Create the script
 
 1. Go to [script.google.com](https://script.google.com) and click **New project**. Name it **Octopus Audit**.
-2. The new project starts with a file called `Code`. Click the three dots next to it, choose **Rename** and name it `octopus_audit`. Replace everything in it with the contents of this folder's `octopus_audit.gs`.
-3. Click + next to **Files**, choose **Script** and name it `Config`. Paste in this folder's `Config.gs` (or `Config.example.gs` if you're setting it up for a different store) and edit it:
+2. The new project starts with a file called 'Code.gs'. Replace everything in it with the contents of this folder's octopus_audit.gs. You can rename it octopus_audit to match this repo or something else (click the three dots next to it → Rename), but the name doesn't affect how it runs.
+3. Edit the config.examples.gs to set up the script for your store. Choose the hour you want the script to run each day (RUN_HOUR), choose which collection you want to track (MENU_COLLECTIONS), and choose which size options you want to track. More details are in the example doc in this repo. You will add this config to the app script.
    - `MENU_COLLECTIONS`: your menu collection handles, the part after `/collections/` in each menu link. Leave out "shop all" and other catch-all collections, so a product that is only in those is reported.
    - `RUN_HOUR`: the hour the daily run starts.
    - Add only **one** Config file to the project. Two files that both set `MENU_COLLECTIONS` cause an error.
-4. Click the gear icon (**Project Settings**) and tick **Show "appsscript.json" manifest file in editor**. Back in the editor, replace the contents of `appsscript.json` with this folder's `appsscript.json`.
 
-All the files in an Apps Script project share their settings, so `octopus_audit` can read what's in `Config`. `octopus_audit.gs` has nothing specific to your store in it.
+ Click + next to **Files**, choose **Script** and name it `Config`. Paste in this folder's `Config.gs` (or `Config.example.gs` if you're setting it up for a different store) and edit it:
+
+4. Click the gear icon (**Project Settings**) and tick **Show "appsscript.json" manifest file in editor**. Back in the editor, replace the contents of `appsscript.json` with this folder's `appsscript.json`.
 
 # 4. Add the settings
 
@@ -132,7 +137,5 @@ To see past runs or errors, open **Executions** in the left sidebar. Google emai
 ## Keep the client secret private
 
 - The client ID and secret live in Script Properties, not in the code, so `octopus_audit.gs` is safe to share or post.
-- `Config.gs` holds your store's collection list and is listed in `.gitignore`, so it stays off GitHub. `Config.example.gs` is the template others can copy.
-- Anyone who can **edit** the script can see Script Properties. Keep the script owned by you and don't share it for editing.
-- The reports folder can be shared with the team. It contains product names and links, not the secret.
+- Anyone who can **edit** the script can see Script Properties. Keep the script owned by you and don't share it for editing. As long as your google account is secure there is no risk of a bad actor getting a shopify API access token. And if the token does leak it is read only.
 - If the secret ever leaks, rotate it on the app's **Settings** page in the Dev Dashboard and update `SHOPIFY_CLIENT_SECRET`, or uninstall the app from the store.
