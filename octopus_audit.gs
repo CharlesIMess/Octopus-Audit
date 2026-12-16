@@ -69,7 +69,6 @@ function runCheck() {
     throw new Error('Set SHOPIFY_STORE and DRIVE_FOLDER_ID in Script Properties.');
   }
   const token = getToken(store, props);
-  // Accept "khakisofcarmel.com" or a pasted "https://khakisofcarmel.com/": keep only the domain.
   const publicDomain = (props.getProperty('SHOPIFY_PUBLIC_DOMAIN') || store)
     .trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
   const email = props.getProperty('REPORT_EMAIL');
@@ -340,7 +339,7 @@ function droppedSince(prev, current, products) {
   Object.keys(prev).forEach(handle => {
     if (!(handle in current)) return;  // deleted or no longer active: not a collection drop
     const now = new Set(current[handle]);
-    // Only menu collections: leaving shop all, Khakis, holiday or duplicate collections is not reported.
+    // Only menu collection
     prev[handle].filter(c => menu.has(c) && !now.has(c)).sort().forEach(col => {
       const p = byHandle[handle];
       rows.push({ product: p.title, sku: firstSku(p), left_collection: col, inventory: p.totalInventory,
