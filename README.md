@@ -1,4 +1,4 @@
-![Octopus Audit architecture](docs/architecture.svg)
+![Octopus Audit architecture](docs/octopus_audit.png)
 
 # Shopify Collection Audit 
 
